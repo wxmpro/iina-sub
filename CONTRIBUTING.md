@@ -49,7 +49,7 @@ The helper exists twice: `tools/vina.swift` is the copy that is read, and
 scripts. The two have to be identical. The build checks that, and a change to
 one of them without the other is the one mistake that is easiest to make.
 
-## Seven rules that are easy to break
+## Eight rules that are easy to break
 
 **A module may only be loaded while the file that asks for it is being
 read.** The player resolves a module path relative to the script that is
@@ -153,7 +153,14 @@ the user, the tab of the sidebar is told the language by the plugin.
 ## Checking a change
 
 The plugin has to work on a machine that has nothing but macOS and IINA on
-it, so please check a change in the places it can go wrong:
+it. Start with the automatic tests, which load the plugin against a stand-in
+for the player and need nothing but Node:
+
+```bash
+node tests/run.js
+```
+
+Then check the things that only a real player can show:
 
 - a video that has no transcript yet is transcribed when it is opened, and the
   subtitles appear while it is still being transcribed;

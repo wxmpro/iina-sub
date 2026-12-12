@@ -121,10 +121,16 @@ more than one, why the upstream address is always tried first, and why the
 model can also be fetched by hand:
 
 ```bash
-mkdir -p ~/iina-asr/models
-curl -L -o ~/iina-asr/models/ggml-large-v3-q5_0.bin \
+# The models live in the data directory of the plugin, not next to the source.
+MODEL_DIR="$HOME/Library/Application Support/com.colliderli.iina/plugins/.data/io.github.xinmin.iina-sub/models"
+mkdir -p "$MODEL_DIR"
+curl -L -o "$MODEL_DIR/ggml-large-v3-q5_0.bin" \
   https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-q5_0.bin
 ```
+
+The file is checked against the SHA-256 sum of the catalogue when it is put to
+use, so a file that was fetched by hand has to be the one the upstream
+publishes. A file that was changed after it was fetched is not used.
 
 #### Which model should I use?
 
@@ -499,6 +505,13 @@ folder around them.
 The helper that reads the audio out of a media file lives in two places: in
 `tools/vina.swift`, where it can be read, and inside `decoder.js`, where the
 plugin carries it. The two have to be the same, and the build checks that.
+
+The tests load the plugin against a stand-in for the player and need nothing
+but Node:
+
+```bash
+node tests/run.js
+```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the way the code is put together
 and for the list of things to try after a change.

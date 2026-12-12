@@ -93,10 +93,15 @@
 不止一个，上游永远先试，实在不行也可以自己下载：
 
 ```bash
-mkdir -p ~/iina-asr/models
-curl -L -o ~/iina-asr/models/ggml-large-v3-q5_0.bin \
+# 模型放在插件的数据目录里，不是源码旁边
+MODEL_DIR="$HOME/Library/Application Support/com.colliderli.iina/plugins/.data/io.github.xinmin.iina-sub/models"
+mkdir -p "$MODEL_DIR"
+curl -L -o "$MODEL_DIR/ggml-large-v3-q5_0.bin" \
   https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-q5_0.bin
 ```
+
+手动下载的文件在启用时同样要过一遍 SHA-256 校验：必须是上游公布的那一份。
+下载之后被改过的文件不会被使用。
 
 #### 该用哪个模型？
 
@@ -250,7 +255,7 @@ Whisper 认语言，不认字形。它的语言表里没有 `zh-Hans`，也没�
 | mlx-whisper | `--initial_prompt` |
 | 自定义命令 | `{prompt}` 占位符 |
 
-老版本的程序不认识这个参数：插件发现参数不被认识，就把这���段不用提示再跑一遍，
+老版本的程序不认识这个参数：插件发现参数不被认识，就把这一段不用提示再跑一遍，
 之后也不再试了，**并且会告诉你程序太旧**——更新之后模型才会自己按你选的字形写。
 不管有没有提示，字幕都是对的：兜底那一层照样会把它统一成你要的字形。
 
@@ -393,6 +398,12 @@ bash scripts/package.sh
 
 读音频的那个小工具有两份：`tools/vina.swift` 是给人看的，`decoder.js` 里
 嵌着的是插件随身携带的那份。两份必须一模一样，打包时会检查这一点。
+
+测试用一套模拟的播放器运行时加载插件的真实代码，只需要 Node：
+
+```bash
+node tests/run.js
+```
 
 代码是怎么组织的、改完之后该验证哪些地方，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

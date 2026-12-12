@@ -7,6 +7,9 @@ tools/vina
 # The helper that cuts a clip out of a recording, only used while developing
 tools/trim.swift
 
+# Local verification scripts and subtitle samples. The samples are transcripts
+# of personal videos and must never be pushed to the public repository.
+dev/
 
 # macOS
 .DS_Store
