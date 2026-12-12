@@ -279,7 +279,7 @@ static int serverMain(const std::string & dir, const std::string & model, int th
         params.no_context = false;
         params.no_timestamps = false;
         params.suppress_blank = true;
-        params.suppress_nst = false;
+        params.suppress_nst = true;
         params.progress_callback = nullptr;
         params.progress_callback_user_data = nullptr;
         params.language = language.c_str();
@@ -398,7 +398,7 @@ int main(int argc, char ** argv) {
     params.no_timestamps = false;
     params.detect_language = false;
     params.suppress_blank = true;
-    params.suppress_nst = false;
+    params.suppress_nst = true;
     params.language = language.c_str();
     params.detect_language = language == "auto";
     if (!prompt.empty()) {

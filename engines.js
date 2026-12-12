@@ -320,7 +320,7 @@ const WHISPER_BUNDLE_URL =
 
 /** The sum of that file. A file that does not match is thrown away. */
 const WHISPER_BUNDLE_SHA256 =
-  "e24b5aa06f1de5c83ce4a68079470894ce342250320e0a6abba1bd8074ac3c23";
+  "468412ca4bafa25ca06ebcda928a9954373a8bd9f0f43edf24aa875302f13c27";
 
 /** The release of whisper.cpp that the library in that file belongs to. */
 const WHISPER_RELEASE = "b5454";

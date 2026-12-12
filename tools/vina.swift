@@ -249,9 +249,13 @@ Task {
         exit(3)
     }
     // A part that is quieter than this holds nothing but the noise of the
-    // room. The speech model would make something up out of it, so it is
-    // better to say that there is nothing to hear.
-    if peakValue < 32 {
+    // room. The speech model would make something up out of it — on a
+    // recording whose microphone picked up only the room, the model wrote
+    // the name of a subtitle group over and over — so it is better to say
+    // that there is nothing to hear. A thousand of thirty-two thousand is
+    // about -30 dB: a voice that is meant to be heard goes far above it,
+    // the noise of a room stays below it.
+    if peakValue < 1000 {
         FileHandle.standardError.write("vina: the requested part of the file is silent\n".data(using: .utf8)!)
         exit(4)
     }
